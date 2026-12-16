@@ -24,6 +24,29 @@ Botón flotante de WhatsApp en toda la página y CTA "Pedí tu presupuesto" en e
 - Función serverless en Vercel (`api/contact.ts`) que envía el pedido por email con Resend
 - Sora (títulos) + Inter (texto), autoalojadas con Fontsource
 
+## Estructura
+
+```
+api/contact.ts            función serverless (Vercel) que envía el pedido con Resend
+src/content/              TODO el texto y los datos de la landing
+  sections.ts             ids de sección (anclas, nav, aria, capturas): única fuente
+  site.ts                 marca, CTAs, nav, WhatsApp, año de fundación
+  landing.ts              copy y datos de cada sección
+  contactForm.ts          configuración de los campos del formulario
+src/lib/                  lógica pura: cn, links, motion (variantes), contactApi
+src/hooks/                useContactForm, useCountUp, useScrolled
+src/components/ui/        piezas reutilizables: Section, SectionHeading, CtaLink, IconBadge, Reveal…
+src/components/layout/    Header, Footer, WhatsAppButton
+src/components/sections/  una sección por archivo; solo presentación
+```
+
+Para cambiar textos, precios o preguntas se edita `src/content/`; los componentes no tienen copy.
+Los colores salen de los tokens de `src/index.css` (también en los SVG, con `fill-*`/`stroke-*`).
+
+## Flujo de ramas
+
+`feature/*` → PR a `develop` → PR de `develop` a `main` (producción en Vercel).
+
 ## Desarrollo
 
 ```bash

@@ -3,18 +3,20 @@
 // Usa Microsoft Edge instalado (channel "msedge"); en Mac/Linux cambiar a "chrome".
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
+import { SECTION_IDS } from '../src/content/sections.ts'
 
 const url = process.argv[2] ?? 'http://localhost:4173'
 const outDir = 'screenshots'
+// Ids desde la misma fuente que usa la landing (Node 24 importa .ts sin compilar).
 const sections = [
-  ['01-hero', '#inicio'],
-  ['02-beneficios', '#beneficios'],
-  ['03-como-funciona', '#como-funciona'],
-  ['04-mudanzas-testimonios', '#mudanzas'],
-  ['05-quienes-somos', '#nosotros'],
-  ['06-preguntas-frecuentes', '#preguntas'],
-  ['07-cta-final', '#presupuesto'],
-]
+  ['01-hero', SECTION_IDS.hero],
+  ['02-beneficios', SECTION_IDS.benefits],
+  ['03-como-funciona', SECTION_IDS.steps],
+  ['04-mudanzas-testimonios', SECTION_IDS.gallery],
+  ['05-quienes-somos', SECTION_IDS.about],
+  ['06-preguntas-frecuentes', SECTION_IDS.faq],
+  ['07-cta-final', SECTION_IDS.contact],
+].map(([name, id]) => [name, `#${id}`])
 const viewports = {
   desktop: { width: 1440, height: 900 },
   mobile: { width: 390, height: 844 },
@@ -42,7 +44,7 @@ for (const [device, viewport] of Object.entries(viewports)) {
 
   await page.mouse.move(0, 0) // sin hover sobre tarjetas
   for (const [name, selector] of sections) {
-    const isHero = selector === '#inicio'
+    const isHero = selector === `#${SECTION_IDS.hero}`
     await page.evaluate((hide) => {
       for (const el of document.querySelectorAll('header, a[aria-label^="Escribinos"]'))
         el.style.visibility = hide ? 'hidden' : ''

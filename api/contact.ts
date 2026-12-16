@@ -61,6 +61,10 @@ export function validate(raw: Record<string, unknown>) {
   return { data, errors }
 }
 
+// Paleta de la marca para el email (los clientes de correo no leen CSS externo).
+const EMAIL_COLORS = { navy: '#0F2A44', ink: '#1E293B', cream: '#F7F1E8', muted: '#64748B' }
+const DEFAULT_FROM = 'Mudanzas Nido <onboarding@resend.dev>'
+
 function renderEmail(d: Fields) {
   const rows: [string, string][] = [
     ['Nombre', d.name],
@@ -74,17 +78,17 @@ function renderEmail(d: Fields) {
   ]
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n')
   const html = `
-    <div style="font-family:Arial,sans-serif;color:#1E293B;max-width:560px">
-      <h2 style="color:#0F2A44;margin:0 0 16px">Nuevo pedido de presupuesto · Llave en Mano</h2>
+    <div style="font-family:Arial,sans-serif;color:${EMAIL_COLORS.ink};max-width:560px">
+      <h2 style="color:${EMAIL_COLORS.navy};margin:0 0 16px">Nuevo pedido de presupuesto · Llave en Mano</h2>
       <table cellpadding="8" style="border-collapse:collapse;width:100%">
         ${rows
           .map(
             ([k, v]) =>
-              `<tr><td style="background:#F7F1E8;font-weight:bold;width:140px;vertical-align:top">${k}</td><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`,
+              `<tr><td style="background:${EMAIL_COLORS.cream};font-weight:bold;width:140px;vertical-align:top">${k}</td><td style="white-space:pre-wrap">${escapeHtml(v)}</td></tr>`,
           )
           .join('')}
       </table>
-      <p style="margin-top:20px;color:#64748B;font-size:13px">Recordá responder en el día.</p>
+      <p style="margin-top:20px;color:${EMAIL_COLORS.muted};font-size:13px">Recordá responder en el día.</p>
     </div>`
   return { text, html }
 }
@@ -116,7 +120,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const { text, html } = renderEmail(data)
   const { error } = await new Resend(apiKey).emails.send({
-    from: process.env.CONTACT_FROM_EMAIL || 'Mudanzas Nido <onboarding@resend.dev>',
+    from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
     to: toEmail
       .split(',')
       .map((s) => s.trim())

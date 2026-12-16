@@ -1,15 +1,17 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
-import { About } from './components/About'
-import { Benefits } from './components/Benefits'
-import { Faq } from './components/Faq'
-import { FinalCta } from './components/FinalCta'
-import { Footer } from './components/Footer'
-import { Gallery } from './components/Gallery'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { HowItWorks } from './components/HowItWorks'
-import { Stats } from './components/Stats'
-import { WhatsAppButton } from './components/WhatsAppButton'
+import { About } from './components/sections/About'
+import { Benefits } from './components/sections/Benefits'
+import { Faq } from './components/sections/Faq'
+import { FinalCta } from './components/sections/FinalCta'
+import { Footer } from './components/layout/Footer'
+import { Gallery } from './components/sections/Gallery'
+import { Header } from './components/layout/Header'
+import { Hero } from './components/sections/Hero'
+import { HowItWorks } from './components/sections/HowItWorks'
+import { Stats } from './components/sections/Stats'
+import { WhatsAppButton } from './components/layout/WhatsAppButton'
+
+const MAIN_ID = 'contenido'
 
 export default function App() {
   return (
@@ -19,13 +21,13 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <a
-          href="#main"
+          href={`#${MAIN_ID}`}
           className="focus:bg-cream focus:text-navy sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:px-4 focus:py-2"
         >
           Saltar al contenido
         </a>
         <Header />
-        <main id="main">
+        <main id={MAIN_ID}>
           <Hero />
           <Stats />
           <Benefits />
