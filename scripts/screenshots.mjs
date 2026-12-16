@@ -11,11 +11,12 @@ const outDir = 'screenshots'
 const sections = [
   ['01-hero', SECTION_IDS.hero],
   ['02-beneficios', SECTION_IDS.benefits],
-  ['03-como-funciona', SECTION_IDS.steps],
-  ['04-mudanzas-testimonios', SECTION_IDS.gallery],
-  ['05-quienes-somos', SECTION_IDS.about],
-  ['06-preguntas-frecuentes', SECTION_IDS.faq],
-  ['07-cta-final', SECTION_IDS.contact],
+  ['03-comparacion', SECTION_IDS.comparison],
+  ['04-como-funciona', SECTION_IDS.steps],
+  ['05-mudanzas-testimonios', SECTION_IDS.gallery],
+  ['06-quienes-somos', SECTION_IDS.about],
+  ['07-preguntas-frecuentes', SECTION_IDS.faq],
+  ['08-cta-final', SECTION_IDS.contact],
 ].map(([name, id]) => [name, `#${id}`])
 const viewports = {
   desktop: { width: 1440, height: 900 },

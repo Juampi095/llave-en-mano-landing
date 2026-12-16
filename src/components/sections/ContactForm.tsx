@@ -1,6 +1,7 @@
 import { CheckCircle2, Loader2, Send } from 'lucide-react'
 import { AnimatePresence, m } from 'motion/react'
 import { contactCopy, contactFields } from '../../content/contactForm'
+import { isOfferActive, launchOffer, offerCopy } from '../../content/offer'
 import { cta } from '../../content/site'
 import { useContactForm } from '../../hooks/useContactForm'
 import { externalLinkProps, whatsappLink } from '../../lib/links'
@@ -15,12 +16,21 @@ const swap = {
   exit: { opacity: 0, y: -12 },
 }
 
-function SuccessMessage({ firstName, onReset }: { firstName: string; onReset: () => void }) {
+function SuccessMessage({
+  firstName,
+  withOffer,
+  onReset,
+}: {
+  firstName: string
+  withOffer: boolean
+  onReset: () => void
+}) {
   return (
     <m.div key="sent" {...swap} className="py-10 text-center" role="status">
       <CheckCircle2 aria-hidden className="text-navy mx-auto size-14" />
       <h3 className="text-navy mt-4 text-2xl font-bold">{contactCopy.success.title(firstName)}</h3>
       <p className="text-ink/80 mt-2">{contactCopy.success.text}</p>
+      {withOffer && <p className="text-navy mt-2 font-semibold">{offerCopy.successNote}</p>}
       <button
         type="button"
         onClick={onReset}
@@ -35,18 +45,25 @@ function SuccessMessage({ firstName, onReset }: { firstName: string; onReset: ()
 export function ContactForm() {
   const { status, fieldErrors, handleSubmit, reset } = useContactForm()
   const sending = status.kind === 'sending'
+  const offerActive = isOfferActive()
 
   return (
     <div className="bg-cream text-ink rounded-3xl p-6 shadow-2xl shadow-black/30 sm:p-8">
       <AnimatePresence mode="wait" initial={false}>
         {status.kind === 'sent' ? (
-          <SuccessMessage firstName={status.firstName} onReset={reset} />
+          <SuccessMessage firstName={status.firstName} withOffer={offerActive} onReset={reset} />
         ) : (
           <m.form key="form" {...swap} onSubmit={handleSubmit} aria-labelledby="form-title">
             <h3 id="form-title" className="text-navy text-2xl font-bold">
               {contactCopy.title}
             </h3>
-            <p className="text-ink/70 mt-1 text-sm">{contactCopy.subtitle}</p>
+            <p className="text-ink/70 mt-1 text-sm">
+              {contactCopy.subtitle}
+              {offerActive && (
+                <strong className="text-navy font-semibold"> {offerCopy.formNote}</strong>
+              )}
+            </p>
+            {offerActive && <input type="hidden" name="offer" value={launchOffer.code} />}
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {contactFields.map((field) => (

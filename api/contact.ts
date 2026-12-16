@@ -17,6 +17,7 @@ type Fields = {
   date: string
   size: string
   message: string
+  offer: string
 }
 
 const clean = (v: unknown, max: number) =>
@@ -49,6 +50,7 @@ export function validate(raw: Record<string, unknown>) {
     date: clean(raw.date, 10),
     size: clean(raw.size, 40),
     message: typeof raw.message === 'string' ? raw.message.trim().slice(0, 1000) : '',
+    offer: clean(raw.offer, 40),
   }
   const errors: Partial<Record<keyof Fields, string>> = {}
   if (data.name.length < 2) errors.name = 'Contanos tu nombre.'
@@ -75,6 +77,7 @@ function renderEmail(d: Fields) {
     ['Fecha estimada', d.date || 'A definir'],
     ['Tamaño', d.size || 'No indicado'],
     ['Comentarios', d.message || '—'],
+    ['Oferta', d.offer || 'Sin oferta'],
   ]
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n')
   const html = `
@@ -126,7 +129,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .map((s) => s.trim())
       .filter(Boolean),
     replyTo: data.email || undefined,
-    subject: `Presupuesto Llave en Mano: ${data.name} (${data.from} → ${data.to})`,
+    subject: `Presupuesto Llave en Mano${data.offer ? ` [${data.offer}]` : ''}: ${data.name} (${data.from} → ${data.to})`,
     text,
     html,
   })

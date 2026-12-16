@@ -12,7 +12,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 export function HowItWorks() {
   const id = SECTION_IDS.steps
   return (
-    <Section id={id} tone="white">
+    <Section id={id}>
       <Container>
         <SectionHeading sectionId={id} eyebrow={steps.eyebrow} title={steps.title} />
         <div className="relative mt-16">
@@ -32,7 +32,7 @@ export function HowItWorks() {
                   icon={icon}
                   size="xl"
                   shape="circle"
-                  className="mx-auto ring-8 ring-white"
+                  className="ring-cream mx-auto ring-8"
                 >
                   <span className="bg-kraft font-display text-navy absolute -top-1 -right-1 flex size-7 items-center justify-center rounded-full text-sm font-bold">
                     {i + 1}

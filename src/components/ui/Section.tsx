@@ -34,10 +34,10 @@ export function Section({
   )
 }
 
-const widths = { md: 'max-w-3xl', lg: 'max-w-6xl' } as const
+const widths = { prose: 'max-w-3xl', medium: 'max-w-4xl', wide: 'max-w-6xl' } as const
 
 export function Container({
-  size = 'lg',
+  size = 'wide',
   className,
   children,
 }: {
