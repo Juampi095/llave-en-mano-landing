@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Paleta "confianza y hogar" */
+  --color-navy: #0f2a44;
+  --color-navy-800: #0b2035;
+  --color-navy-500: #2b5a86;
+  --color-navy-600: #1d4268;
+  --color-navy-700: #163552;
+  /* Terracota de acción: #D4581F de marca, oscurecido a #C2501C para que el
+     texto blanco del botón pase WCAG AA (4.71:1 vs 4.03:1). Solo para CTAs. */
+  --color-cta: #c2501c;
+  --color-cta-hover: #a8441a;
+  --color-cream: #f7f1e8;
+  --color-cream-200: #efe4d3;
+  --color-kraft-100: #e2c39d;
+  --color-kraft: #d9b48a;
+  --color-kraft-400: #c9a274;
+  --color-kraft-500: #b88f60;
+  --color-kraft-600: #a87a4b;
+  --color-ink: #1e293b;
+  --color-wa: #25d366;
+
+  --font-display: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-display;
+  text-wrap: balance;
+}
+
+/* kraft-600 supera 3:1 sobre crema, blanco y azul noche (WCAG 1.4.11) */
+:focus-visible {
+  outline: 3px solid var(--color-kraft-600);
+  outline-offset: 3px;
+}

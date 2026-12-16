@@ -1,0 +1,269 @@
+import {
+  Armchair,
+  BedDouble,
+  Briefcase,
+  Building2,
+  Clock,
+  FileCheck2,
+  HeartHandshake,
+  Home,
+  KeyRound,
+  MessageSquareText,
+  Package,
+  ShieldCheck,
+  Sofa,
+  Truck,
+  UserRound,
+  Users,
+  Warehouse,
+  type LucideIcon,
+} from 'lucide-react'
+import { site, YEARS_ACTIVE } from './site'
+
+// Todo el texto de la landing vive acá: los componentes solo renderizan.
+
+type IconItem = { icon: LucideIcon; title: string; text: string }
+
+export const hero = {
+  badge: `Nuevo servicio · ${site.product}`,
+  titleStart: 'Te mudás sin tocar',
+  titleHighlight: 'una caja.',
+  leadStart: 'Nosotros embalamos, trasladamos y armamos;',
+  leadEmphasis: 'vos solo abrís la puerta.',
+  secondaryCta: 'Ver cómo funciona',
+  illustrationLabel: 'Ilustración de una casa con la puerta abierta y cajas de mudanza embaladas',
+  trust: [
+    { icon: Clock, label: 'Respuesta en el día' },
+    { icon: ShieldCheck, label: 'Seguro de traslado incluido' },
+    { icon: FileCheck2, label: 'Precio cerrado por escrito' },
+  ],
+  floatingCards: [
+    { caption: 'Presupuesto', text: 'Respondido hoy ✓' },
+    { caption: 'Muebles', text: 'Armados en su lugar' },
+  ],
+} as const
+
+export const stats = [
+  { value: 500, prefix: '+', label: 'mudanzas realizadas' },
+  { value: 98, suffix: '%', label: 'clientes satisfechos' },
+  { value: YEARS_ACTIVE, label: 'años mudando familias' },
+  { value: 0, label: 'cajas que embalás vos' },
+]
+
+export const benefits = {
+  eyebrow: 'Qué incluye',
+  title: 'Todo lo que cansa de una mudanza, lo hacemos nosotros',
+  lead: `La ${site.product} es un servicio completo: un solo equipo se ocupa de cada paso, desde la primera caja hasta el último mueble armado.`,
+  cta: 'Quiero mudarme así',
+  items: [
+    {
+      icon: Package,
+      title: 'Embalaje profesional',
+      text: 'Llevamos cajas, papel, film y mantas. Embalamos todo, de la vajilla a los cuadros, y rotulamos cada caja por ambiente.',
+    },
+    {
+      icon: Armchair,
+      title: 'Desarme y armado de muebles',
+      text: 'Camas, placares, mesas y escritorios: los desarmamos en tu casa actual y los dejamos armados en su lugar en la nueva.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Seguro de traslado',
+      text: 'Todo viaja asegurado de puerta a puerta. Si algo pasa, lo resolvemos nosotros, sin trámites eternos.',
+    },
+    {
+      icon: FileCheck2,
+      title: 'Precio cerrado',
+      text: 'Te pasamos un presupuesto por escrito con todo incluido. El día de la mudanza no aparecen extras.',
+    },
+    {
+      icon: UserRound,
+      title: 'Un coordinador para vos',
+      text: 'Una sola persona a cargo de principio a fin y un solo WhatsApp para preguntar lo que necesites.',
+    },
+    {
+      icon: Home,
+      title: 'Casa lista para vivir',
+      text: 'Desembalamos en cada ambiente y nos llevamos cartones y residuos. Esa misma noche ya podés cocinar.',
+    },
+  ] satisfies IconItem[],
+}
+
+export const steps = {
+  eyebrow: 'Cómo funciona',
+  title: 'Tres pasos y estás en tu casa nueva',
+  items: [
+    {
+      icon: MessageSquareText,
+      title: 'Pedís tu presupuesto',
+      text: 'Contanos desde dónde, hacia dónde y qué llevás. Te respondemos en el día con un precio cerrado; si hace falta, lo relevamos por videollamada.',
+    },
+    {
+      icon: Truck,
+      title: 'Embalamos y trasladamos',
+      text: 'El equipo llega con todos los materiales, embala, desarma lo necesario y carga. Vos seguís con tu día.',
+    },
+    {
+      icon: KeyRound,
+      title: 'Abrís la puerta',
+      text: 'Te esperamos con los muebles armados y cada caja en su ambiente. Revisás todo con tu coordinador y listo.',
+    },
+  ] satisfies IconItem[],
+}
+
+export type MoveTone = 'navy' | 'blue' | 'kraft'
+export type Move = { icon: LucideIcon; type: string; route: string; time: string; tone: MoveTone }
+export type Testimonial = { quote: string; name: string; detail: string; rating: number }
+
+export const gallery = {
+  eyebrow: 'Mudanzas realizadas',
+  title: `Casas, deptos y oficinas que ya se mudaron con ${site.brandShort}`,
+  lead: 'Algunas de las mudanzas llave en mano que hicimos en los últimos meses.',
+  testimonialsTitle: 'Testimonios',
+  cta: 'Quiero que mi mudanza sea la próxima',
+  moves: [
+    {
+      icon: Building2,
+      type: 'Depto 2 ambientes',
+      route: 'Palermo → Caballito',
+      time: '1 día',
+      tone: 'navy',
+    },
+    {
+      icon: Home,
+      type: 'Casa 4 ambientes',
+      route: 'Rosario → Funes',
+      time: '1 día',
+      tone: 'kraft',
+    },
+    {
+      icon: Briefcase,
+      type: 'Oficina 12 puestos',
+      route: 'Microcentro → Núñez',
+      time: 'Fin de semana',
+      tone: 'blue',
+    },
+    {
+      icon: BedDouble,
+      type: 'Monoambiente',
+      route: 'Almagro → Villa Crespo',
+      time: 'Medio día',
+      tone: 'blue',
+    },
+    {
+      icon: Sofa,
+      type: 'Depto 3 ambientes',
+      route: 'Belgrano → Vicente López',
+      time: '1 día',
+      tone: 'navy',
+    },
+    {
+      icon: Warehouse,
+      type: 'Casa con quincho',
+      route: 'Córdoba → CABA',
+      time: '2 días',
+      tone: 'kraft',
+    },
+  ] satisfies Move[],
+  testimonials: [
+    {
+      quote:
+        'Me fui a trabajar con la casa embalada y a la noche ya estaba cenando en el depto nuevo, con la cama armada. No toqué una sola caja.',
+      name: 'Carolina M.',
+      detail: 'Palermo → Caballito',
+      rating: 5,
+    },
+    {
+      quote:
+        'Con dos chicos chicos pensé que iba a ser un caos. El coordinador nos avisó cada paso por WhatsApp y el precio fue exactamente el del presupuesto.',
+      name: 'Martín y Lucía',
+      detail: 'Rosario → Funes',
+      rating: 5,
+    },
+    {
+      quote:
+        'Mudamos la oficina un sábado y el lunes arrancamos a trabajar normal. Hasta dejaron los cables de los escritorios ordenados.',
+      name: 'Federico R.',
+      detail: 'Estudio contable, Núñez',
+      rating: 5,
+    },
+  ] satisfies Testimonial[],
+}
+
+export const about = {
+  eyebrow: 'Quiénes somos',
+  title: 'Una empresa familiar que trata tus cosas como si fueran nuestras',
+  paragraphs: [
+    `${site.brandShort} nació en ${site.foundedYear} con un camión y una idea simple: que mudarse no tenga que ser la peor semana del año. ${YEARS_ACTIVE} años después seguimos siendo una empresa familiar, con el mismo cuidado en cada caja.`,
+    `No tercerizamos: quienes embalan, cargan y arman tus muebles son parte de nuestro equipo y están capacitados para hacerlo. Por eso podemos lanzar la ${site.product} y hacernos cargo de todo, de punta a punta.`,
+  ],
+  facts: [
+    { icon: Users, value: '25', label: 'personas en el equipo, todas propias' },
+    { icon: Truck, value: '8', label: 'camiones con caja cerrada y GPS' },
+    {
+      icon: HeartHandshake,
+      value: String(site.foundedYear),
+      label: 'el año en que hicimos la primera mudanza',
+    },
+  ],
+}
+
+export const faq = {
+  eyebrow: 'Preguntas frecuentes',
+  title: 'Lo que todos nos preguntan antes de mudarse',
+  footerStart: '¿Te quedó otra duda?',
+  footerLink: 'Preguntanos por WhatsApp',
+  footerEnd: 'o pedí tu presupuesto directamente.',
+  items: [
+    {
+      q: `¿Qué incluye exactamente la ${site.product}?`,
+      a: 'Materiales de embalaje, embalaje de todo el contenido, desarme y armado de muebles, carga, traslado asegurado, descarga, desembalaje en cada ambiente y retiro de cartones y residuos. Vos no tenés que preparar nada.',
+    },
+    {
+      q: '¿Cuánto cuesta?',
+      a: 'Depende del volumen, la distancia y si hay escaleras o accesos complicados. Por eso armamos un presupuesto a medida, gratis y con precio cerrado por escrito: lo que figura ahí es lo que pagás.',
+    },
+    {
+      q: '¿Con cuánta anticipación tengo que reservar?',
+      a: 'Lo ideal es dos semanas antes, sobre todo a fin de mes. Si tu mudanza es urgente, escribinos igual: muchas veces tenemos lugar en pocos días.',
+    },
+    {
+      q: '¿Qué pasa si algo se rompe?',
+      a: 'Todo viaja con seguro de traslado. Si algo se daña, lo reparamos o te lo reponemos según la póliza, y lo gestiona tu coordinador, no vos.',
+    },
+    {
+      q: '¿Tengo que estar presente durante la mudanza?',
+      a: 'No hace falta. Podés dejarnos las llaves y coordinar todo por WhatsApp. Solo te pedimos que estés al final para recorrer la casa nueva con tu coordinador.',
+    },
+    {
+      q: '¿Hacen mudanzas al interior o fuera de CABA?',
+      a: 'Sí. Trabajamos en todo el AMBA y hacemos mudanzas de larga distancia a las principales ciudades del país.',
+    },
+    {
+      q: '¿Hay cosas que no trasladan?',
+      a: 'No trasladamos materiales inflamables, armas, dinero ni plantas de gran porte sin aviso previo. Joyas y documentos importantes te recomendamos llevarlos vos.',
+    },
+    {
+      q: '¿Cómo se paga?',
+      a: 'Con una seña del 20% reservás la fecha y el resto lo abonás al terminar la mudanza. Aceptamos transferencia, tarjeta de débito y crédito.',
+    },
+  ],
+}
+
+export const finalCta = {
+  eyebrow: 'Tu próxima mudanza',
+  title: 'Tu casa nueva te espera. Del resto nos ocupamos nosotros.',
+  lead: 'Completá el formulario en un minuto y te mandamos tu presupuesto hoy mismo. Sin llamadas insistentes, sin letra chica.',
+  promises: [
+    'Presupuesto cerrado y por escrito, en el día',
+    'Embalaje, traslado y armado en un solo servicio',
+    'Seguro de traslado incluido',
+    'Seña del 20% para reservar tu fecha',
+  ],
+}
+
+export const footer = {
+  tagline: `${site.product}: embalamos, trasladamos y armamos. Vos solo abrís la puerta.`,
+  contactTitle: 'Contacto',
+  whatsappLabel: 'WhatsApp',
+}
