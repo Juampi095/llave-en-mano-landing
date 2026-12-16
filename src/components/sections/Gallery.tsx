@@ -16,6 +16,8 @@ import { Reveal } from '../ui/Reveal'
 import { Container, Section } from '../ui/Section'
 import { SectionHeading } from '../ui/SectionHeading'
 
+const moves: Move[] = gallery.moves
+
 const tones: Record<MoveTone, string> = {
   navy: 'from-navy to-navy-600 text-cream',
   blue: 'from-navy-600 to-navy-500 text-cream',
@@ -174,8 +176,13 @@ export function Gallery() {
           {...inViewProps}
           className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {gallery.moves.map((move, i) => (
-            <MoveCard key={`${move.type}-${move.route}`} move={move} featured={i === 0} />
+          {/* La tarjeta grande solo tiene sentido con foto; sin foto, grilla pareja. */}
+          {moves.map((move, i) => (
+            <MoveCard
+              key={`${move.type}-${move.route}`}
+              move={move}
+              featured={i === 0 && Boolean(move.photo)}
+            />
           ))}
         </m.ul>
 
