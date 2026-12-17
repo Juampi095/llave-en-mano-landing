@@ -65,7 +65,7 @@ export function validate(raw: Record<string, unknown>) {
 
 // Paleta de la marca para el email (los clientes de correo no leen CSS externo).
 const EMAIL_COLORS = { navy: '#0F2A44', ink: '#1E293B', cream: '#F7F1E8', muted: '#64748B' }
-const DEFAULT_FROM = 'Mudanzas Nido <onboarding@resend.dev>'
+const DEFAULT_FROM = 'Llave en Mano <onboarding@resend.dev>'
 
 function renderEmail(d: Fields) {
   const rows: [string, string][] = [
