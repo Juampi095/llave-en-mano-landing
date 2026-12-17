@@ -61,11 +61,13 @@ En modo demo (por defecto) el formulario anda igual con `npm run dev`. En modo `
 
 ## Variables de entorno
 
-Ver `.env.example`. **Sin ninguna variable la landing funciona completa**: el formulario
-está en modo demo (valida y muestra la confirmación, pero no envía nada). Es una landing de
-portfolio, sin canales de contacto reales.
+Ver `.env.example`. **Sin ninguna variable la landing funciona completa en modo demo** (es una landing de
+portfolio, sin canales de contacto reales):
 
-Para activar el envío real por mail, en Vercel → Settings → Environment Variables:
+- El formulario valida y muestra la confirmación, pero no envía nada.
+- Los botones de WhatsApp siguen visibles y muestran un aviso de qué harían en la versión real.
+
+Para activar los canales reales, en Vercel → Settings → Environment Variables:
 
 | Variable | Dónde se usa | Obligatoria |
 |---|---|---|
@@ -73,7 +75,7 @@ Para activar el envío real por mail, en Vercel → Settings → Environment Var
 | `RESEND_API_KEY` | `api/contact.ts` | Solo con `VITE_CONTACT_MODE=email` |
 | `CONTACT_TO_EMAIL` | `api/contact.ts`: a quién llegan los pedidos | Solo con `VITE_CONTACT_MODE=email` |
 | `CONTACT_FROM_EMAIL` | Remitente con dominio verificado en Resend | No (por defecto `onboarding@resend.dev`) |
-| `VITE_WHATSAPP_NUMBER` | Links de WhatsApp (formato `5491123456789`) | No (hay un placeholder) |
+| `VITE_WHATSAPP_NUMBER` | Links de WhatsApp (formato `5491123456789`) | No: sin valor, WhatsApp queda en demo |
 
 > Sin dominio verificado, Resend solo permite enviar desde `onboarding@resend.dev`
 > **al email de la propia cuenta de Resend**. Para una demo alcanza.

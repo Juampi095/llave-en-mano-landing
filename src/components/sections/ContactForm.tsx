@@ -5,10 +5,10 @@ import { isOfferActive, launchOffer, offerCopy } from '../../content/offer'
 import { cta } from '../../content/site'
 import { useContactForm } from '../../hooks/useContactForm'
 import { isContactDemo } from '../../lib/contactApi'
-import { externalLinkProps, whatsappLink } from '../../lib/links'
 import { pressable } from '../../lib/motion'
 import { ctaClassName } from '../ui/ctaStyles'
 import { WhatsAppIcon } from '../ui/WhatsAppIcon'
+import { WhatsAppLink } from '../ui/WhatsAppLink'
 import { FormField } from './FormField'
 
 const swap = {
@@ -104,13 +104,9 @@ export function ContactForm() {
             )}
             <p className="text-ink/70 mt-4 text-center text-sm">
               {contactCopy.whatsappPrompt}{' '}
-              <a
-                href={whatsappLink()}
-                {...externalLinkProps}
-                className="text-navy inline-flex items-center gap-1 font-semibold underline underline-offset-4"
-              >
+              <WhatsAppLink className="text-navy inline-flex items-center gap-1 font-semibold underline underline-offset-4">
                 <WhatsAppIcon className="size-4" /> {cta.whatsapp}
-              </a>
+              </WhatsAppLink>
             </p>
           </m.form>
         )}

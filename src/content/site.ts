@@ -1,11 +1,9 @@
 import { SECTION_IDS, type SectionId } from './sections'
 
 const PLACEHOLDER_WHATSAPP = '5491100000000'
-const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || PLACEHOLDER_WHATSAPP
-
-if (import.meta.env.DEV && whatsappNumber === PLACEHOLDER_WHATSAPP) {
-  console.warn('[config] VITE_WHATSAPP_NUMBER no está definido: se usa un número de ejemplo.')
-}
+const configuredWhatsapp = import.meta.env.VITE_WHATSAPP_NUMBER
+/** Sin número configurado, WhatsApp funciona en modo demo (landing de portfolio). */
+export const isWhatsappDemo = !configuredWhatsapp
 
 export const site = {
   brand: 'Mudanzas Nido',
@@ -14,13 +12,17 @@ export const site = {
   foundedYear: 2014,
   hours: 'Lunes a sábados de 8 a 20 h',
   whatsapp: {
-    number: whatsappNumber,
+    number: configuredWhatsapp || PLACEHOLDER_WHATSAPP,
     defaultMessage: 'Hola Nido! Quiero pedir un presupuesto para la Mudanza Llave en Mano.',
     questionMessage: 'Hola Nido! Tengo una consulta sobre la Mudanza Llave en Mano.',
+    demoNotice:
+      'Demo de portfolio: en la versión real se abre WhatsApp con el mensaje listo para enviar.',
   },
   disclaimer:
     'Mudanzas Nido es una marca ficticia: este sitio es un proyecto demostrativo de portfolio.',
 } as const
+
+export const demoCopy = { close: 'Cerrar aviso' } as const
 
 export const CURRENT_YEAR = new Date().getFullYear()
 export const YEARS_ACTIVE = CURRENT_YEAR - site.foundedYear

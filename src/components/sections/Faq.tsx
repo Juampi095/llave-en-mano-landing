@@ -4,7 +4,7 @@ import { useId, useState } from 'react'
 import { faq } from '../../content/landing'
 import { SECTION_IDS } from '../../content/sections'
 import { site } from '../../content/site'
-import { externalLinkProps, whatsappLink } from '../../lib/links'
+import { WhatsAppLink } from '../ui/WhatsAppLink'
 import { DURATION, EASE_OUT, fadeUp, inViewProps, stagger } from '../../lib/motion'
 import { CtaLink } from '../ui/Cta'
 import { Reveal } from '../ui/Reveal'
@@ -81,13 +81,12 @@ export function Faq() {
         <Reveal className="mt-12 flex flex-col items-center gap-4 text-center">
           <p className="text-ink/75">
             {faq.footerStart}{' '}
-            <a
-              href={whatsappLink(site.whatsapp.questionMessage)}
-              {...externalLinkProps}
+            <WhatsAppLink
+              message={site.whatsapp.questionMessage}
               className="text-navy font-semibold underline underline-offset-4"
             >
               {faq.footerLink}
-            </a>{' '}
+            </WhatsAppLink>{' '}
             {faq.footerEnd}
           </p>
           <CtaLink />
