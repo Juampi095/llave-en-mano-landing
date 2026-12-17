@@ -105,6 +105,11 @@ export const contactCopy = {
     text: 'Recibimos tu pedido. Te escribimos hoy mismo con tu presupuesto.',
     again: 'Enviar otro pedido',
   },
+  demo: {
+    note: 'Formulario de demostración: los datos no se envían a ningún lado.',
+    successText:
+      'Así se ve la confirmación. En la versión real, el pedido le llega al equipo y responde en el día.',
+  },
   errors: {
     generic: 'No pudimos enviar tu pedido.',
     network: 'No pudimos conectarnos. Revisá tu conexión o escribinos por WhatsApp.',
