@@ -1,6 +1,6 @@
-# Mudanzas Nido · Mudanza Llave en Mano
+# Llave en Mano · Mudanzas
 
-Landing de lanzamiento para el servicio **Mudanza Llave en Mano** de *Mudanzas Nido*
+Landing de lanzamiento para el servicio **Mudanza Llave en Mano** de *Llave en Mano*
 (marca ficticia, proyecto de portfolio). Objetivo: convertir visitas en pedidos de
 presupuesto por formulario o WhatsApp, con respuesta en el día.
 
@@ -86,6 +86,31 @@ Las variables `VITE_*` se incrustan en el build: después de cambiarlas hay que 
 
 Repo de GitHub importado en Vercel (preset Vite, sin configuración extra). Cada push
 a `main` publica a producción; cada PR genera un preview.
+
+## Fotos de la galería
+
+Las fotos de "Mudanzas realizadas" son de [Unsplash](https://unsplash.com/?utm_source=llave_en_mano_landing&utm_medium=referral)
+(licencia Unsplash, uso gratuito). Siguiendo las guías de su API:
+
+- Se sirven por **hotlinking** desde `images.unsplash.com` (URL con su `ixid`), en el
+  tamaño que pide el layout (`src/lib/unsplash.ts`). La landing no usa la API key ni
+  hace requests a la API: los visitantes no consumen ningún límite.
+- Cada tarjeta cita al autor y a Unsplash con links con UTM.
+- Al elegirlas se disparó su `download_location` (una vez, localmente).
+
+Créditos: Dina Badamshina, Egor Ivlev, Chloë Forbes-Kindlen, Paul Yong, Prachi Gautam
+y Jakub Żerdzicki.
+
+Si un autor borra una foto, esa tarjeta vuelve sola a la ilustración de respaldo.
+Para revisarlas (sin key, va directo al CDN):
+
+```bash
+npm run check:photos
+```
+
+Para cambiar una foto se edita `photo` en `gallery.moves` (`src/content/landing.ts`).
+La `UNSPLASH_ACCESS_KEY` (solo la Access Key, nunca la Secret) va en un `.env` local
+ignorado por git y solo hace falta para buscar fotos nuevas; no se carga en Vercel.
 
 ## Capturas
 

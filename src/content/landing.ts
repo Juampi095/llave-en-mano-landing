@@ -181,7 +181,7 @@ export type Testimonial = { quote: string; name: string; detail: string; rating:
 
 export const gallery = {
   eyebrow: 'Mudanzas realizadas',
-  title: `Casas, deptos y oficinas que ya se mudaron con ${site.brandShort}`,
+  title: `Casas, deptos y oficinas que ya se mudaron con ${site.brand}`,
   lead: 'Algunas de las mudanzas llave en mano que hicimos en los últimos meses.',
   testimonialsTitle: 'Testimonios',
   featuredLabel: 'Mudanza destacada',
@@ -201,9 +201,9 @@ export const gallery = {
       furniture: 6,
       tone: 'navy',
       photo: {
-        src: 'https://images.unsplash.com/photo-1694715669993-ea0022b470f7?ixid=M3wxMTY2MjQyfDB8MXxzZWFyY2h8Mnx8bW92ZXJzJTIwY2FycnlpbmclMjBib3hlc3xlbnwxfDB8fHwxNzk3NTIxNDA1fDA&ixlib=rb-4.1.0',
-        alt: 'Mudancero llevando una pila de cajas en carretilla hasta la camioneta',
-        credit: { name: 'Richard Stachmann', url: 'https://unsplash.com/@stachmann' },
+        src: 'https://images.unsplash.com/photo-1730154838368-c37b1fdebcf6?ixid=M3wxMTY2MjQyfDB8MXxzZWFyY2h8MXx8bW92aW5nJTIwdHJ1Y2slMjBmdXJuaXR1cmUlMjBib3hlc3xlbnwxfDB8fHwxNzk3NTI0NTA1fDA&ixlib=rb-4.1.0',
+        alt: 'Living con las cajas de la mudanza embaladas, rotuladas y listas para cargar',
+        credit: { name: 'Dina Badamshina', url: 'https://unsplash.com/@dinaamazing' },
       },
     },
     {
@@ -306,8 +306,8 @@ export const about = {
   eyebrow: 'Quiénes somos',
   title: 'Una empresa familiar que trata tus cosas como si fueran nuestras',
   paragraphs: [
-    `${site.brandShort} nació en ${site.foundedYear} con un camión y una idea simple: que mudarse no tenga que ser la peor semana del año. ${YEARS_ACTIVE} años después seguimos siendo una empresa familiar, con el mismo cuidado en cada caja.`,
-    `No tercerizamos: quienes embalan, cargan y arman tus muebles son parte de nuestro equipo y están capacitados para hacerlo. Por eso podemos lanzar la ${site.product} y hacernos cargo de todo, de punta a punta.`,
+    `${site.brand} nació en ${site.foundedYear} con un camión y una idea simple: que mudarse no tenga que ser la peor semana del año. ${YEARS_ACTIVE} años después seguimos siendo una empresa familiar, con el mismo cuidado en cada caja.`,
+    `No tercerizamos: quienes embalan, cargan y arman tus muebles son parte de nuestro equipo y están capacitados para hacerlo. Por eso lanzamos la ${site.product}: nos hacemos cargo de todo, de punta a punta.`,
   ],
   facts: [
     { icon: Users, value: '25', label: 'personas en el equipo, todas propias' },

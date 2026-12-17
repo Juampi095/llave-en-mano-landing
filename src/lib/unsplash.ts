@@ -3,7 +3,7 @@
  * la imagen se sirve desde images.unsplash.com (con su `ixid`) y se cita al
  * autor y a Unsplash con parámetros UTM. Ver README › Fotos.
  */
-const UTM = 'utm_source=mudanzas_nido_landing&utm_medium=referral'
+const UTM = 'utm_source=llave_en_mano_landing&utm_medium=referral'
 
 export const UNSPLASH_HOME = `https://unsplash.com/?${UTM}`
 
