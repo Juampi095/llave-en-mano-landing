@@ -89,6 +89,54 @@ export const benefits = {
   ] satisfies IconItem[],
 }
 
+export const comparison = {
+  eyebrow: 'La diferencia',
+  title: 'Una mudanza común te deja el trabajo pesado. Esta, no.',
+  lead: `Qué cambia cuando elegís la ${site.product} en lugar de un flete tradicional.`,
+  caption: `Comparación entre una mudanza tradicional y la ${site.product}`,
+  aspectHeader: 'Qué pasa con…',
+  columns: { traditional: 'Mudanza tradicional', turnkey: site.product },
+  recommended: 'Nuevo',
+  cta: 'Quiero mudarme sin trabajo',
+  rows: [
+    {
+      aspect: 'El embalaje',
+      traditional: 'Lo hacés vos durante días, con cajas que conseguís',
+      turnkey: 'Lo hacemos nosotros, con materiales incluidos',
+    },
+    {
+      aspect: 'Los muebles',
+      traditional: 'Los desarmás vos o pagás un armador aparte',
+      turnkey: 'Los desarmamos y los dejamos armados en su lugar',
+    },
+    {
+      aspect: 'El precio',
+      traditional: 'Por hora, con extras el mismo día',
+      turnkey: 'Cerrado y por escrito antes de empezar',
+    },
+    {
+      aspect: 'La coordinación',
+      traditional: 'Flete, armador y limpieza por separado',
+      turnkey: 'Un coordinador y un solo WhatsApp',
+    },
+    {
+      aspect: 'El desembalaje',
+      traditional: 'Semanas viviendo entre cajas',
+      turnkey: 'Cada caja abierta en su ambiente, el mismo día',
+    },
+    {
+      aspect: 'Cartones y residuos',
+      traditional: 'Quedan en tu casa nueva',
+      turnkey: 'Nos los llevamos',
+    },
+    {
+      aspect: 'Tu tiempo',
+      traditional: 'Dos o tres días de trabajo pesado',
+      turnkey: 'Seguís con tu día y abrís la puerta',
+    },
+  ],
+}
+
 export const steps = {
   eyebrow: 'Cómo funciona',
   title: 'Tres pasos y estás en tu casa nueva',
@@ -112,7 +160,22 @@ export const steps = {
 }
 
 export type MoveTone = 'navy' | 'blue' | 'kraft'
-export type Move = { icon: LucideIcon; type: string; route: string; time: string; tone: MoveTone }
+export type Photo = {
+  /** Ruta en /public, sin extensión: se sirven -800.webp y -1600.webp */
+  src: string
+  alt: string
+  credit: { name: string; url: string }
+}
+export type Move = {
+  icon: LucideIcon
+  type: string
+  route: string
+  time: string
+  boxes: number
+  furniture: number
+  tone: MoveTone
+  photo?: Photo
+}
 export type Testimonial = { quote: string; name: string; detail: string; rating: number }
 
 export const gallery = {
@@ -120,6 +183,12 @@ export const gallery = {
   title: `Casas, deptos y oficinas que ya se mudaron con ${site.brandShort}`,
   lead: 'Algunas de las mudanzas llave en mano que hicimos en los últimos meses.',
   testimonialsTitle: 'Testimonios',
+  featuredLabel: 'Mudanza destacada',
+  details: {
+    boxes: (n: number) => `${n} cajas`,
+    furniture: (n: number) => `${n} muebles armados`,
+  },
+  photoCredit: 'Foto',
   cta: 'Quiero que mi mudanza sea la próxima',
   moves: [
     {
@@ -127,6 +196,8 @@ export const gallery = {
       type: 'Depto 2 ambientes',
       route: 'Palermo → Caballito',
       time: '1 día',
+      boxes: 38,
+      furniture: 6,
       tone: 'navy',
     },
     {
@@ -134,6 +205,8 @@ export const gallery = {
       type: 'Casa 4 ambientes',
       route: 'Rosario → Funes',
       time: '1 día',
+      boxes: 84,
+      furniture: 14,
       tone: 'kraft',
     },
     {
@@ -141,6 +214,8 @@ export const gallery = {
       type: 'Oficina 12 puestos',
       route: 'Microcentro → Núñez',
       time: 'Fin de semana',
+      boxes: 120,
+      furniture: 24,
       tone: 'blue',
     },
     {
@@ -148,6 +223,8 @@ export const gallery = {
       type: 'Monoambiente',
       route: 'Almagro → Villa Crespo',
       time: 'Medio día',
+      boxes: 22,
+      furniture: 3,
       tone: 'blue',
     },
     {
@@ -155,6 +232,8 @@ export const gallery = {
       type: 'Depto 3 ambientes',
       route: 'Belgrano → Vicente López',
       time: '1 día',
+      boxes: 56,
+      furniture: 9,
       tone: 'navy',
     },
     {
@@ -162,6 +241,8 @@ export const gallery = {
       type: 'Casa con quincho',
       route: 'Córdoba → CABA',
       time: '2 días',
+      boxes: 97,
+      furniture: 17,
       tone: 'kraft',
     },
   ] satisfies Move[],

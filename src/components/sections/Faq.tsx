@@ -71,7 +71,7 @@ export function Faq() {
   return (
     <Section id={id} tone="white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
-      <Container size="md">
+      <Container size="prose">
         <SectionHeading sectionId={id} eyebrow={faq.eyebrow} title={faq.title} />
         <m.ul variants={stagger} {...inViewProps} className="border-navy/10 mt-12 border-t">
           {faq.items.map((item) => (

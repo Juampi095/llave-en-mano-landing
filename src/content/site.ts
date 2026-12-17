@@ -35,6 +35,7 @@ export const cta = {
 
 export const navLinks: { id: SectionId; label: string }[] = [
   { id: SECTION_IDS.benefits, label: 'Beneficios' },
+  { id: SECTION_IDS.comparison, label: 'Comparación' },
   { id: SECTION_IDS.steps, label: 'Cómo funciona' },
   { id: SECTION_IDS.gallery, label: 'Mudanzas' },
   { id: SECTION_IDS.about, label: 'Nosotros' },

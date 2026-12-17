@@ -1,13 +1,22 @@
-import { Star } from 'lucide-react'
+import { Armchair, Clock, Package, Star } from 'lucide-react'
 import { m } from 'motion/react'
-import { gallery, type Move, type MoveTone, type Testimonial } from '../../content/landing'
+import {
+  gallery,
+  type Move,
+  type MoveTone,
+  type Photo,
+  type Testimonial,
+} from '../../content/landing'
 import { SECTION_IDS } from '../../content/sections'
 import { cn } from '../../lib/cn'
+import { externalLinkProps } from '../../lib/links'
 import { fadeUp, inViewProps, stagger } from '../../lib/motion'
 import { CtaLink } from '../ui/Cta'
 import { Reveal } from '../ui/Reveal'
 import { Container, Section } from '../ui/Section'
 import { SectionHeading } from '../ui/SectionHeading'
+
+const moves: Move[] = gallery.moves
 
 const tones: Record<MoveTone, string> = {
   navy: 'from-navy to-navy-600 text-cream',
@@ -15,32 +24,116 @@ const tones: Record<MoveTone, string> = {
   kraft: 'from-kraft to-kraft-400 text-navy',
 }
 
-function MoveCard({ icon: Icon, type, route, time, tone }: Move) {
+/** Foto autoalojada en dos tamaños (webp). */
+function MovePhoto({ photo, featured }: { photo: Photo; featured: boolean }) {
   return (
-    <m.li variants={fadeUp} className="group overflow-hidden rounded-3xl bg-white shadow-sm">
+    <img
+      src={`${photo.src}-800.webp`}
+      srcSet={`${photo.src}-800.webp 800w, ${photo.src}-1600.webp 1600w`}
+      sizes={
+        featured
+          ? '(min-width: 1024px) 760px, 100vw'
+          : '(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw'
+      }
+      alt={photo.alt}
+      loading="lazy"
+      decoding="async"
+      className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+  )
+}
+
+/** Ilustración de respaldo mientras la mudanza no tenga foto. */
+function MoveIllustration({
+  icon: Icon,
+  tone,
+  featured,
+}: Pick<Move, 'icon' | 'tone'> & { featured: boolean }) {
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        'absolute inset-0 flex items-center justify-center bg-gradient-to-br',
+        tones[tone],
+      )}
+    >
+      <Icon
+        strokeWidth={1.25}
+        className={cn(
+          'transition-transform duration-500 group-hover:scale-110',
+          featured ? 'size-36' : 'size-24',
+        )}
+      />
+      <div className="absolute bottom-0 left-6 flex items-end gap-1.5">
+        <span className="bg-cream/25 h-10 w-12 rounded-t-md" />
+        <span className="bg-cream/35 h-14 w-14 rounded-t-md" />
+        <span className="bg-cream/20 h-8 w-9 rounded-t-md" />
+      </div>
+    </div>
+  )
+}
+
+function MoveDetails({ boxes, furniture, time }: Pick<Move, 'boxes' | 'furniture' | 'time'>) {
+  const items = [
+    { icon: Package, label: gallery.details.boxes(boxes) },
+    { icon: Armchair, label: gallery.details.furniture(furniture) },
+    { icon: Clock, label: time },
+  ]
+  return (
+    <ul className="text-ink/70 mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+      {items.map(({ icon: Icon, label }) => (
+        <li key={label} className="flex items-center gap-1.5">
+          <Icon aria-hidden className="text-kraft-600 size-4" />
+          {label}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function MoveCard({ move, featured }: { move: Move; featured: boolean }) {
+  const { photo } = move
+  return (
+    <m.li
+      variants={fadeUp}
+      className={cn(
+        'group border-navy/10 flex flex-col overflow-hidden rounded-3xl border bg-white',
+        featured && 'lg:col-span-2 lg:row-span-2',
+      )}
+    >
       <div
         className={cn(
-          'relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br',
-          tones[tone],
+          'relative overflow-hidden',
+          featured ? 'aspect-[4/3] lg:aspect-auto lg:flex-1' : 'aspect-[4/3]',
         )}
       >
-        <Icon
-          aria-hidden
-          strokeWidth={1.25}
-          className="size-24 transition-transform duration-500 group-hover:scale-110"
-        />
-        <div aria-hidden className="absolute bottom-0 left-6 flex items-end gap-1.5">
-          <span className="bg-cream/25 h-10 w-12 rounded-t-md" />
-          <span className="bg-cream/35 h-14 w-14 rounded-t-md" />
-          <span className="bg-cream/20 h-8 w-9 rounded-t-md" />
-        </div>
-        <span className="bg-cream text-navy absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-semibold">
-          {time}
-        </span>
+        {photo ? (
+          <MovePhoto photo={photo} featured={featured} />
+        ) : (
+          <MoveIllustration icon={move.icon} tone={move.tone} featured={featured} />
+        )}
+        {featured && (
+          <span className="bg-kraft text-navy absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold">
+            {gallery.featuredLabel}
+          </span>
+        )}
       </div>
-      <div className="p-5">
-        <h3 className="text-navy font-bold">{type}</h3>
-        <p className="text-ink/70 mt-1 text-sm">{route}</p>
+      <div className={cn('p-5', featured && 'lg:p-7')}>
+        <h3 className={cn('text-navy font-bold', featured && 'text-xl')}>{move.type}</h3>
+        <p className="text-ink/70 mt-1 text-sm">{move.route}</p>
+        <MoveDetails boxes={move.boxes} furniture={move.furniture} time={move.time} />
+        {photo && (
+          <p className="text-ink/50 mt-3 text-xs">
+            {gallery.photoCredit}:{' '}
+            <a
+              href={photo.credit.url}
+              {...externalLinkProps}
+              className="underline underline-offset-2"
+            >
+              {photo.credit.name}
+            </a>
+          </p>
+        )}
       </div>
     </m.li>
   )
@@ -70,7 +163,7 @@ function TestimonialCard({ quote, name, detail, rating }: Testimonial) {
 export function Gallery() {
   const id = SECTION_IDS.gallery
   return (
-    <Section id={id}>
+    <Section id={id} tone="white">
       <Container>
         <SectionHeading
           sectionId={id}
@@ -83,8 +176,13 @@ export function Gallery() {
           {...inViewProps}
           className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {gallery.moves.map((move) => (
-            <MoveCard key={`${move.type}-${move.route}`} {...move} />
+          {/* La tarjeta grande solo tiene sentido con foto; sin foto, grilla pareja. */}
+          {moves.map((move, i) => (
+            <MoveCard
+              key={`${move.type}-${move.route}`}
+              move={move}
+              featured={i === 0 && Boolean(move.photo)}
+            />
           ))}
         </m.ul>
 

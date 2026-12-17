@@ -3,6 +3,7 @@
 export const SECTION_IDS = {
   hero: 'inicio',
   benefits: 'beneficios',
+  comparison: 'comparacion',
   steps: 'como-funciona',
   gallery: 'mudanzas',
   about: 'nosotros',

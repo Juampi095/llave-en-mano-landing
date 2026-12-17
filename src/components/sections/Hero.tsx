@@ -1,5 +1,6 @@
 import { m } from 'motion/react'
 import { hero } from '../../content/landing'
+import { isOfferActive } from '../../content/offer'
 import { anchor, SECTION_IDS, titleId } from '../../content/sections'
 import { cn } from '../../lib/cn'
 import { DURATION, EASE_OUT, fadeUp, float, stagger } from '../../lib/motion'
@@ -34,7 +35,11 @@ export function Hero() {
     <section
       id={id}
       aria-labelledby={titleId(id)}
-      className="bg-navy text-cream relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24"
+      className={cn(
+        'bg-navy text-cream relative overflow-hidden pb-16 md:pb-24',
+        // con la franja de oferta el header es más alto
+        isOfferActive() ? 'pt-36 md:pt-44' : 'pt-28 md:pt-36',
+      )}
     >
       <div
         aria-hidden

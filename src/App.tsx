@@ -1,6 +1,7 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { About } from './components/sections/About'
 import { Benefits } from './components/sections/Benefits'
+import { Comparison } from './components/sections/Comparison'
 import { Faq } from './components/sections/Faq'
 import { FinalCta } from './components/sections/FinalCta'
 import { Footer } from './components/layout/Footer'
@@ -31,6 +32,7 @@ export default function App() {
           <Hero />
           <Stats />
           <Benefits />
+          <Comparison />
           <HowItWorks />
           <Gallery />
           <About />

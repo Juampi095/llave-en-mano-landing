@@ -1,10 +1,12 @@
 import { Check } from 'lucide-react'
 import { finalCta } from '../../content/landing'
+import { isOfferActive } from '../../content/offer'
 import { SECTION_IDS } from '../../content/sections'
 import { Reveal } from '../ui/Reveal'
 import { Container, Section } from '../ui/Section'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ContactForm } from './ContactForm'
+import { OfferCard } from './OfferCard'
 
 export function FinalCta() {
   const id = SECTION_IDS.contact
@@ -36,6 +38,7 @@ export function FinalCta() {
                 </li>
               ))}
             </ul>
+            {isOfferActive() && <OfferCard />}
           </Reveal>
         </div>
         <Reveal>
