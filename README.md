@@ -33,7 +33,7 @@ src/content/              TODO el texto y los datos de la landing
   site.ts                 marca, CTAs, nav, WhatsApp, año de fundación
   landing.ts              copy y datos de cada sección
   contactForm.ts          configuración de los campos del formulario
-src/lib/                  lógica pura: cn, links, motion (variantes), contactApi
+src/lib/                  lógica pura: cn, links, motion (variantes), contactApi, unsplash
 src/hooks/                useContactForm, useCountUp, useScrolled
 src/components/ui/        piezas reutilizables: Section, SectionHeading, CtaLink, IconBadge, Reveal…
 src/components/layout/    Header, Footer, WhatsAppButton

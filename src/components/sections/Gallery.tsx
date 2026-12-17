@@ -1,5 +1,6 @@
 import { Armchair, Clock, Package, Star } from 'lucide-react'
 import { m } from 'motion/react'
+import { useState } from 'react'
 import {
   gallery,
   type Move,
@@ -11,6 +12,7 @@ import { SECTION_IDS } from '../../content/sections'
 import { cn } from '../../lib/cn'
 import { externalLinkProps } from '../../lib/links'
 import { fadeUp, inViewProps, stagger } from '../../lib/motion'
+import { UNSPLASH_HOME, unsplashImage, unsplashSrcSet, withUtm } from '../../lib/unsplash'
 import { CtaLink } from '../ui/Cta'
 import { Reveal } from '../ui/Reveal'
 import { Container, Section } from '../ui/Section'
@@ -24,12 +26,14 @@ const tones: Record<MoveTone, string> = {
   kraft: 'from-kraft to-kraft-400 text-navy',
 }
 
-/** Foto autoalojada en dos tamaños (webp). */
-function MovePhoto({ photo, featured }: { photo: Photo; featured: boolean }) {
+type MovePhotoProps = { photo: Photo; featured: boolean; onError: () => void }
+
+/** Foto de Unsplash servida desde su CDN en el tamaño que pide el layout. */
+function MovePhoto({ photo, featured, onError }: MovePhotoProps) {
   return (
     <img
-      src={`${photo.src}-800.webp`}
-      srcSet={`${photo.src}-800.webp 800w, ${photo.src}-1600.webp 1600w`}
+      src={unsplashImage(photo.src, 800)}
+      srcSet={unsplashSrcSet(photo.src)}
       sizes={
         featured
           ? '(min-width: 1024px) 760px, 100vw'
@@ -38,12 +42,13 @@ function MovePhoto({ photo, featured }: { photo: Photo; featured: boolean }) {
       alt={photo.alt}
       loading="lazy"
       decoding="async"
+      onError={onError}
       className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
     />
   )
 }
 
-/** Ilustración de respaldo mientras la mudanza no tenga foto. */
+/** Ilustración de respaldo: mudanza sin foto o foto que no cargó. */
 function MoveIllustration({
   icon: Icon,
   tone,
@@ -91,8 +96,27 @@ function MoveDetails({ boxes, furniture, time }: Pick<Move, 'boxes' | 'furniture
   )
 }
 
+function PhotoCredit({ credit }: Pick<Photo, 'credit'>) {
+  const { label, on, source } = gallery.photoCredit
+  const linkClass = 'underline underline-offset-2'
+  return (
+    <p className="text-ink/50 mt-3 text-xs">
+      {label}:{' '}
+      <a href={withUtm(credit.url)} {...externalLinkProps} className={linkClass}>
+        {credit.name}
+      </a>{' '}
+      {on}{' '}
+      <a href={UNSPLASH_HOME} {...externalLinkProps} className={linkClass}>
+        {source}
+      </a>
+    </p>
+  )
+}
+
 function MoveCard({ move, featured }: { move: Move; featured: boolean }) {
-  const { photo } = move
+  // Si la foto deja de existir en Unsplash, la tarjeta vuelve a la ilustración.
+  const [photoFailed, setPhotoFailed] = useState(false)
+  const photo = photoFailed ? undefined : move.photo
   return (
     <m.li
       variants={fadeUp}
@@ -108,7 +132,7 @@ function MoveCard({ move, featured }: { move: Move; featured: boolean }) {
         )}
       >
         {photo ? (
-          <MovePhoto photo={photo} featured={featured} />
+          <MovePhoto photo={photo} featured={featured} onError={() => setPhotoFailed(true)} />
         ) : (
           <MoveIllustration icon={move.icon} tone={move.tone} featured={featured} />
         )}
@@ -122,18 +146,7 @@ function MoveCard({ move, featured }: { move: Move; featured: boolean }) {
         <h3 className={cn('text-navy font-bold', featured && 'text-xl')}>{move.type}</h3>
         <p className="text-ink/70 mt-1 text-sm">{move.route}</p>
         <MoveDetails boxes={move.boxes} furniture={move.furniture} time={move.time} />
-        {photo && (
-          <p className="text-ink/50 mt-3 text-xs">
-            {gallery.photoCredit}:{' '}
-            <a
-              href={photo.credit.url}
-              {...externalLinkProps}
-              className="underline underline-offset-2"
-            >
-              {photo.credit.name}
-            </a>
-          </p>
-        )}
+        {photo && <PhotoCredit credit={photo.credit} />}
       </div>
     </m.li>
   )

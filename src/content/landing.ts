@@ -161,9 +161,10 @@ export const steps = {
 
 export type MoveTone = 'navy' | 'blue' | 'kraft'
 export type Photo = {
-  /** Ruta en /public, sin extensión: se sirven -800.webp y -1600.webp */
+  /** URL "raw" de Unsplash tal como la da la API (con ixid); el tamaño se agrega al usarla. */
   src: string
   alt: string
+  /** Autor y su perfil de Unsplash (los UTM se agregan al renderizar). */
   credit: { name: string; url: string }
 }
 export type Move = {
@@ -188,7 +189,7 @@ export const gallery = {
     boxes: (n: number) => `${n} cajas`,
     furniture: (n: number) => `${n} muebles armados`,
   },
-  photoCredit: 'Foto',
+  photoCredit: { label: 'Foto', on: 'en', source: 'Unsplash' },
   cta: 'Quiero que mi mudanza sea la próxima',
   moves: [
     {
@@ -199,6 +200,11 @@ export const gallery = {
       boxes: 38,
       furniture: 6,
       tone: 'navy',
+      photo: {
+        src: 'https://images.unsplash.com/photo-1694715669993-ea0022b470f7?ixid=M3wxMTY2MjQyfDB8MXxzZWFyY2h8Mnx8bW92ZXJzJTIwY2FycnlpbmclMjBib3hlc3xlbnwxfDB8fHwxNzk3NTIxNDA1fDA&ixlib=rb-4.1.0',
+        alt: 'Mudancero llevando una pila de cajas en carretilla hasta la camioneta',
+        credit: { name: 'Richard Stachmann', url: 'https://unsplash.com/@stachmann' },
+      },
     },
     {
       icon: Home,
@@ -208,6 +214,11 @@ export const gallery = {
       boxes: 84,
       furniture: 14,
       tone: 'kraft',
+      photo: {
+        src: 'https://images.unsplash.com/photo-1698917414969-feade59e3343?ixid=M3wxMTY2MjQyfDB8MXxzZWFyY2h8MXx8bW92ZXJzJTIwY2FycnlpbmclMjBib3hlc3xlbnwxfDB8fHwxNzk3NTIxNDA1fDA&ixlib=rb-4.1.0',
+        alt: 'Mudancero descargando muebles de un camión de mudanza estacionado en la calle',
+        credit: { name: 'Egor Ivlev', url: 'https://unsplash.com/@ger46' },
+      },
     },
     {
       icon: Briefcase,
@@ -217,6 +228,11 @@ export const gallery = {
       boxes: 120,
       furniture: 24,
       tone: 'blue',
+      photo: {
+        src: 'https://images.unsplash.com/photo-1776885008664-68b2988373e6?ixid=M3wxMTY2MjQyfDB8MXxzZWFyY2h8MTV8fG1vdmVycyUyMGNhcnJ5aW5nJTIwYm94ZXN8ZW58MXwwfHx8MTc5NzUyMTQwNXww&ixlib=rb-4.1.0',
+        alt: 'Equipo descargando paneles y muebles de un camión de mudanza',
+        credit: { name: 'Chloë Forbes-Kindlen', url: 'https://unsplash.com/@chloeforbesk' },
+      },
     },
     {
       icon: BedDouble,
@@ -226,6 +242,11 @@ export const gallery = {
       boxes: 22,
       furniture: 3,
       tone: 'blue',
+      photo: {
+        src: 'https://images.unsplash.com/photo-1783178302436-b3e0f99bee48?ixid=M3wxMTY2MjQyfDB8MXxzZWFyY2h8MTV8fG1vdmVycyUyMGNhcnJ5aW5nJTIwc29mYXxlbnwxfDB8fHwxNzk3NTIxNjE5fDA&ixlib=rb-4.1.0',
+        alt: 'Dos mudanceros trasladando una pieza de mueble por la vereda',
+        credit: { name: 'Paul Yong', url: 'https://unsplash.com/@paulysj' },
+      },
     },
     {
       icon: Sofa,
@@ -235,6 +256,11 @@ export const gallery = {
       boxes: 56,
       furniture: 9,
       tone: 'navy',
+      photo: {
+        src: 'https://images.unsplash.com/photo-1682973441491-6b41b7af1c6f?ixid=M3wxMTY2MjQyfDB8MXxzZWFyY2h8NHx8bW92ZXJzJTIwd3JhcHBpbmclMjBmdXJuaXR1cmV8ZW58MXwwfHx8MTc5NzUyMTYxOXww&ixlib=rb-4.1.0',
+        alt: 'Mudancero acomodando una alfombra en el living de la casa nueva',
+        credit: { name: 'Prachi Gautam', url: 'https://unsplash.com/@prachi30gautam' },
+      },
     },
     {
       icon: Warehouse,
@@ -244,6 +270,11 @@ export const gallery = {
       boxes: 97,
       furniture: 17,
       tone: 'kraft',
+      photo: {
+        src: 'https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?ixid=M3wxMTY2MjQyfDB8MXxzZWFyY2h8M3x8bmV3JTIwaG9tZSUyMGtleXN8ZW58MXwwfHx8MTc5NzUyMTQwN3ww&ixlib=rb-4.1.0',
+        alt: 'Mano con las llaves frente a la puerta de la casa nueva, lista para entrar',
+        credit: { name: 'Jakub Żerdzicki', url: 'https://unsplash.com/@jakubzerdzicki' },
+      },
     },
   ] satisfies Move[],
   testimonials: [

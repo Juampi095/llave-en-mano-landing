@@ -37,6 +37,8 @@ for (const [device, viewport] of Object.entries(viewports)) {
     await page.evaluate((top) => window.scrollTo(0, top), y)
     await page.waitForTimeout(120)
   }
+  // Fotos lazy de la galería (CDN externo) cargadas antes de capturar.
+  await page.waitForFunction(() => [...document.images].every((img) => img.complete))
   await page.waitForTimeout(1500) // contadores y cascadas terminados
 
   // Abre la primera pregunta para mostrar el acordeón.
