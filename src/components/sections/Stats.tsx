@@ -2,10 +2,14 @@ import { m } from 'motion/react'
 import { stats } from '../../content/landing'
 import { fadeUp, inViewProps, stagger } from '../../lib/motion'
 import { Counter } from '../ui/Counter'
+import { site } from '../../content/site'
 
 export function Stats() {
   return (
-    <section aria-label="Nido en números" className="border-navy/10 bg-cream-200 border-b">
+    <section
+      aria-label={`${site.brand} en números`}
+      className="border-navy/10 bg-cream-200 border-b"
+    >
       <m.ul
         variants={stagger}
         {...inViewProps}

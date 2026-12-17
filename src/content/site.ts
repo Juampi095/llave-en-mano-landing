@@ -6,20 +6,21 @@ const configuredWhatsapp = import.meta.env.VITE_WHATSAPP_NUMBER
 export const isWhatsappDemo = !configuredWhatsapp
 
 export const site = {
-  brand: 'Mudanzas Nido',
-  brandShort: 'Nido',
+  brand: 'Llave en Mano',
+  /** Logotipo: nombre en dos tonos + descriptor chico debajo. */
+  logo: { lead: 'Llave en', accent: 'Mano', descriptor: 'Mudanzas' },
   product: 'Mudanza Llave en Mano',
   foundedYear: 2014,
   hours: 'Lunes a sábados de 8 a 20 h',
   whatsapp: {
     number: configuredWhatsapp || PLACEHOLDER_WHATSAPP,
-    defaultMessage: 'Hola Nido! Quiero pedir un presupuesto para la Mudanza Llave en Mano.',
-    questionMessage: 'Hola Nido! Tengo una consulta sobre la Mudanza Llave en Mano.',
+    defaultMessage: '¡Hola! Quiero pedir un presupuesto para la Mudanza Llave en Mano.',
+    questionMessage: '¡Hola! Tengo una consulta sobre la Mudanza Llave en Mano.',
     demoNotice:
       'Demo de portfolio: en la versión real se abre WhatsApp con el mensaje listo para enviar.',
   },
   disclaimer:
-    'Mudanzas Nido es una marca ficticia: este sitio es un proyecto demostrativo de portfolio.',
+    'Llave en Mano es una marca ficticia: este sitio es un proyecto demostrativo de portfolio.',
 } as const
 
 export const demoCopy = { close: 'Cerrar aviso' } as const
