@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { sendContactRequest, type FieldErrors } from '../lib/contactApi'
+import { submitContact, type FieldErrors } from '../lib/contactApi'
 
 type Status =
   | { kind: 'idle' }
@@ -16,7 +16,7 @@ export function useContactForm() {
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
 
     setStatus({ kind: 'sending' })
-    const result = await sendContactRequest(data)
+    const result = await submitContact(data)
 
     if (!result.ok) {
       setStatus({ kind: 'error', message: result.message, fields: result.fields ?? {} })

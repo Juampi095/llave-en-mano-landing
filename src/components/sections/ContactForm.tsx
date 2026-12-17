@@ -4,6 +4,7 @@ import { contactCopy, contactFields } from '../../content/contactForm'
 import { isOfferActive, launchOffer, offerCopy } from '../../content/offer'
 import { cta } from '../../content/site'
 import { useContactForm } from '../../hooks/useContactForm'
+import { isContactDemo } from '../../lib/contactApi'
 import { externalLinkProps, whatsappLink } from '../../lib/links'
 import { pressable } from '../../lib/motion'
 import { ctaClassName } from '../ui/ctaStyles'
@@ -29,7 +30,9 @@ function SuccessMessage({
     <m.div key="sent" {...swap} className="py-10 text-center" role="status">
       <CheckCircle2 aria-hidden className="text-navy mx-auto size-14" />
       <h3 className="text-navy mt-4 text-2xl font-bold">{contactCopy.success.title(firstName)}</h3>
-      <p className="text-ink/80 mt-2">{contactCopy.success.text}</p>
+      <p className="text-ink/80 mt-2">
+        {isContactDemo ? contactCopy.demo.successText : contactCopy.success.text}
+      </p>
       {withOffer && <p className="text-navy mt-2 font-semibold">{offerCopy.successNote}</p>}
       <button
         type="button"
@@ -96,6 +99,9 @@ export function ContactForm() {
                 <Send aria-hidden className="size-5" />
               )}
             </m.button>
+            {isContactDemo && (
+              <p className="text-ink/60 mt-3 text-center text-xs">{contactCopy.demo.note}</p>
+            )}
             <p className="text-ink/70 mt-4 text-center text-sm">
               {contactCopy.whatsappPrompt}{' '}
               <a
