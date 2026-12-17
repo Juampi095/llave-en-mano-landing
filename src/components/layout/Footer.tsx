@@ -1,8 +1,8 @@
 import { footer } from '../../content/landing'
 import { anchor, SECTION_IDS } from '../../content/sections'
 import { cta, CURRENT_YEAR, site } from '../../content/site'
-import { externalLinkProps, whatsappLink } from '../../lib/links'
 import { Logo } from '../ui/Logo'
+import { WhatsAppLink } from '../ui/WhatsAppLink'
 
 export function Footer() {
   return (
@@ -21,9 +21,7 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href={whatsappLink()} {...externalLinkProps} className="hover:text-cream">
-                {footer.whatsappLabel}
-              </a>
+              <WhatsAppLink className="hover:text-cream">{footer.whatsappLabel}</WhatsAppLink>
             </li>
             <li>{site.hours}</li>
           </ul>

@@ -1,6 +1,7 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { About } from './components/sections/About'
 import { Benefits } from './components/sections/Benefits'
+import { DemoToast } from './components/ui/DemoToast'
 import { Comparison } from './components/sections/Comparison'
 import { Faq } from './components/sections/Faq'
 import { FinalCta } from './components/sections/FinalCta'
@@ -41,6 +42,7 @@ export default function App() {
         </main>
         <Footer />
         <WhatsAppButton />
+        <DemoToast />
       </MotionConfig>
     </LazyMotion>
   )
